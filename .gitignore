@@ -1,0 +1,12 @@
+Include/
+Lib
+Scripts
+migrations/
+__pycache__
+info.md
+pyvenv.cfg
+db.sqlite3
+*.env
+
+# Editor
+.vscode

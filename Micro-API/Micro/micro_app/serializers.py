@@ -5,7 +5,7 @@ from .models import ShortURL
 class ShortURLSerializer(serializers.ModelSerializer):
     class Meta:
         model = ShortURL
-        fields = ['id', 'LongURL', 'slug', 'owner']
+        fields = '__all__'
         read_only_fields = ['id', 'owner']
         
     # def save(self):

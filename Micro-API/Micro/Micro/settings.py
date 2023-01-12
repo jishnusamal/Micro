@@ -120,25 +120,23 @@ WSGI_APPLICATION = "Micro.wsgi.application"
 #     }
 # }
 
-DATABASES = {
-    "default": {
-        'ENGINE': 'django.db.backends.postgresql',
-        "NAME": config('DB_NAME'),
-        "HOST": config('DB_HOST'),
-        "PORT": config('DB_PORT', cast=int),
-        "USER": config('DB_USER'),
-        "PASSWORD": config('DB_PASSWORD'),
-    }
-}
-
 # DATABASES = {
-#     'default': dj_database_url.config(
-#         default="postgresql://admin:3K80ec6hpT5TTaWbJp-ry9jpaThIC8@ap-south-1.fef3656a-d241-4df0-8ee3-f0d566dc4d58.aws.ybdb.io:5433/yugabyte?sslmode=verify-full&sslrootcert={}/static/root.crt".format(
-#             BASE_DIR,
-#             config('DB_HOST')
-#         ),
-#     )
+#     "default": {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         "NAME": config('DB_NAME'),
+#         "HOST": config('DB_HOST'),
+#         "PORT": config('DB_PORT', cast=int),
+#         "USER": config('DB_USER'),
+#         "PASSWORD": config('DB_PASSWORD'),
+#     }
 # }
+
+DATABASES = {
+    'default': dj_database_url.config(
+        default=config('DATABASE_URL'),
+        engine='django_cockroachdb',
+    )
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/4.1/ref/settings/#auth-password-validators

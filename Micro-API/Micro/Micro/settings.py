@@ -19,10 +19,20 @@ from django.utils.encoding import force_str
 from urllib.parse import quote
 from decouple import config
 import dj_database_url
+import sentry_sdk
+from sentry_sdk.integrations.django import DjangoIntegration
 
 django.utils.http.urlquote = quote
 django.utils.encoding.force_text = force_str
 
+sentry_sdk.init(
+    dsn=config("SENTRY_DSN"),
+    integrations=[
+        DjangoIntegration(),
+    ],
+    traces_sample_rate=1.0,
+    send_default_pii=True
+)
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent

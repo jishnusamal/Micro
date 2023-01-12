@@ -30,4 +30,4 @@ def redir(request, slug):
     if obj.active:
         return redirect(obj.LongURL)
     else:
-        return HttpResponseNotFound()
+        return HttpResponseNotFound('<h1>Not Found</h1>', status=404)

@@ -7,8 +7,9 @@ class ShortURLAdmin(admin.ModelAdmin):
     ordering = ['-created_at']
     search_fields = ['id', 'slug', 'owner']
     raw_id_fields = ['owner']
-    readonly_fields = ['id', 'owner', 'created_at']
+    readonly_fields = ['id', 'owner', 'created_at', 'modified_at']
     date_hierarchy = 'created_at'
+    # sortable_by = ['created_at', 'modified_at']
     fieldsets = (
         (None, {
             'fields': ('id', 'nickname', 'owner', 'LongURL', 'slug', 'active')

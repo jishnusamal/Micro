@@ -40,7 +40,7 @@ SECRET_KEY = config("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config("DEBUG", cast=bool, default=True)
 
-if DEBUG:
+if DEBUG == False:
     sentry_sdk.init(
         dsn=config("SENTRY_DSN", cast=str),
         integrations=[

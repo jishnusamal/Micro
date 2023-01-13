@@ -7,8 +7,3 @@ class ShortURLSerializer(serializers.ModelSerializer):
         model = ShortURL
         fields = '__all__'
         read_only_fields = ['id', 'owner', 'created_at', 'modified_at']
-        
-    # def save(self):
-    #     obj =  ShortURL.objects.create(owner=self.owner, LongURL=self.validated_data['LongURL'], slug=self.validated_data['slug'])
-    #     obj.save() 
-    #     return obj

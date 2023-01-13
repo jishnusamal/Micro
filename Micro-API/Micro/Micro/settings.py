@@ -53,9 +53,9 @@ if DEBUG == False:
 ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
-    "micro-mra7.onrender.com",
+    "micro-api.onrender.com",
     "*.onrender.com",
-    "*.byyjishnupsamal.ml",
+    "*.byjishnupsamal.ml",
 ]
 
 

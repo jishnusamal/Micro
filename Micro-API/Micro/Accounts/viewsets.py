@@ -5,6 +5,7 @@ from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
 from allauth.socialaccount.providers.microsoft.views import MicrosoftGraphOAuth2Adapter
 from allauth.socialaccount.providers.oauth2.client import OAuth2Client
 from dj_rest_auth.registration.views import SocialLoginView
+from dj_rest_auth.registration.views import SocialConnectView
 from .serializers import UserSerializer
 
 User = get_user_model()
@@ -27,5 +28,16 @@ class GoogleLogin(SocialLoginView):
     client_class = OAuth2Client
     
 class MicrosoftLogin(SocialLoginView):
+    adapter_class = MicrosoftGraphOAuth2Adapter
+    client_class = OAuth2Client
+
+class FacebookConnect(SocialConnectView):
+    adapter_class = FacebookOAuth2Adapter
+
+class GoogleConnect(SocialConnectView):
+    adapter_class = GoogleOAuth2Adapter
+    client_class = OAuth2Client
+
+class MicrosoftConnect(SocialConnectView):
     adapter_class = MicrosoftGraphOAuth2Adapter
     client_class = OAuth2Client

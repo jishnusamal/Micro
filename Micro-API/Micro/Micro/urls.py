@@ -17,6 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from micro_app.viewsets import redir
+from Accounts.viewsets import (
+    PasswordChangeView,
+)
 # from . import settings
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
@@ -36,8 +39,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path('api/', include('Micro.routers')),
     path('auth/', include('dj_rest_auth.urls')),
-    path('auth/registration/', include('dj_rest_auth.registration.urls')),
-    path('auth/account-confirm-email/', VerifyEmailView.as_view(), name='account_email_verification_sent'),
+    path('password/change/', PasswordChangeView.as_view()),
     path('oauth/', include('Accounts.urls')),
     path('oauth/', SocialAccountListView.as_view(), name='social_account_list'),
     path('oauth/<int:pk>/disconnect/', SocialAccountDisconnectView.as_view(), name='social_account_disconnect'),
@@ -45,5 +47,5 @@ urlpatterns = [
     path('auth/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('auth/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('<slug:slug>/', redir, name='redirect'),
-    path('mail/signup/', signup, name='signup'),
+    # path('mail/signup/', signup, name='signup'),
 ]

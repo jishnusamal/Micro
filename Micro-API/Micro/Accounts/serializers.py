@@ -30,3 +30,8 @@ class UserSerializer(serializers.ModelSerializer):
         
         instance.save()
         return instance
+    
+class PasswordChangeSerializer(serializers.Serializer):
+    model = User
+    old_password = serializers.CharField(required=True)
+    new_password = serializers.CharField(required=True)

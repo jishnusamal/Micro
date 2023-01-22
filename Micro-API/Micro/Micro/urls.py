@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 from micro_app.viewsets import redir
 from Accounts.viewsets import (
-    PasswordChangeView,
+    PasswordChangeAPIView,
 )
 # from . import settings
 from rest_framework_simplejwt.views import (
@@ -39,7 +39,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path('api/', include('Micro.routers')),
     path('auth/', include('dj_rest_auth.urls')),
-    path('password/change/', PasswordChangeView.as_view()),
+    path('password/change/', PasswordChangeAPIView.as_view()),
     path('oauth/', include('Accounts.urls')),
     path('oauth/', SocialAccountListView.as_view(), name='social_account_list'),
     path('oauth/<int:pk>/disconnect/', SocialAccountDisconnectView.as_view(), name='social_account_disconnect'),

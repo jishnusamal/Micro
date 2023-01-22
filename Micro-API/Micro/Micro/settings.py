@@ -73,6 +73,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",
     "dj_rest_auth",
+    # 'dj_rest_auth.registration',
     "allauth",
     "allauth.account",
     "allauth.socialaccount",
@@ -119,7 +120,6 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "Micro.wsgi.application"
-
 
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases

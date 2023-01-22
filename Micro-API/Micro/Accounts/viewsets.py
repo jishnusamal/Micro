@@ -6,8 +6,9 @@ from allauth.socialaccount.providers.facebook.views import FacebookOAuth2Adapter
 from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
 from allauth.socialaccount.providers.microsoft.views import MicrosoftGraphOAuth2Adapter
 from allauth.socialaccount.providers.oauth2.client import OAuth2Client
+from dj_rest_auth.views import PasswordResetView, PasswordResetConfirmView
 from dj_rest_auth.registration.views import SocialLoginView, SocialConnectView
-from .serializers import UserSerializer, PasswordChangeSerializer
+from .serializers import UserSerializer, PasswordChangeSerializer, PasswordResetSerializer
 
 User = get_user_model()
 
@@ -21,20 +22,8 @@ class UserViewSet(viewsets.ModelViewSet):
             qs = None
         return qs
 
-class PasswordChangeView(generics.UpdateAPIView):
+class PasswordChangeAPIView(generics.UpdateAPIView):
     serializer_class = PasswordChangeSerializer
-    
-    # def get_queryset(self):
-    #     if self.request.user is not None:
-    #         qs = User.objects.filter(email=self.request.user)
-    #     else:
-    #         qs = None
-    #     return qs
-    
-    # def update(self, request, *args, **kwargs):
-    #     if not self.check_password():
-    #     return super().update(request, *args, **kwargs)
-    
     def get_object(self, queryset=None):
         obj = self.request.user
         return obj
@@ -60,6 +49,37 @@ class PasswordChangeView(generics.UpdateAPIView):
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+class PasswordResetAPIView(PasswordResetView):
+    '''
+        Reset an User's Password
+    '''
+    # serializer_class = PasswordResetSerializer
+    # lookup_field = 'token'
+    
+    # def get_queryset(self):
+    #     if self.request.user is not None:
+    #         qs = User.objects.filter(email=self.request.user)
+    #     else:
+    #         qs = None
+    #     return qs
+    
+    # def update(self, request, *args, **kwargs):
+    #     self.object = self.get_object()
+    #     serializer = self.get_serializer(data=request.data)
+    #     if serializer.is_valid():
+    #         if self.object.token(serializer.data.get("token")):
+    #             print(serializer.data.get("token"))
+    #         response = {
+    #             'status': 'success',
+    #             'code': status.HTTP_200_OK,
+    #             'message': 'Password reset successfull',
+    #             'data': []
+    #         }
+    #         return Response(response)
+    #     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    pass
+        
 class FacebookLogin(SocialLoginView):
     adapter_class = FacebookOAuth2Adapter
     

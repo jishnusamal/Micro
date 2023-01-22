@@ -1,5 +1,6 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
+from uuid import uuid4
 
 User = get_user_model()
 
@@ -33,5 +34,10 @@ class UserSerializer(serializers.ModelSerializer):
     
 class PasswordChangeSerializer(serializers.Serializer):
     model = User
-    old_password = serializers.CharField(required=True)
+    old_password = serializers.CharField(required=True, style={'input_type': 'password'})
+    new_password = serializers.CharField(required=True, style={'input_type': 'password'})
+    
+class PasswordResetSerializer(serializers.Serializer):
+    model = User
+    token = serializers.UUIDField(format='hex_verbose',source='token')
     new_password = serializers.CharField(required=True)

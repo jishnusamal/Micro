@@ -1,31 +1,38 @@
-import { useState, useEffect } from 'react';
-const axios = require('axios').default;
-import useSWR from 'swr'
+import { useState, useEffect } from "react";
+import { Container, Flex, Input } from "@chakra-ui/react";
+const axios = require("axios").default;
+import useSWR from "swr";
+import { textAtom, uppercaseAtom } from "@/store";
+import { useAtom } from "jotai";
 
 export default function Home() {
-  const [user, setUser] = useState({})
-
-  useEffect(() => {
-    axios.get('https://random-data-api.com/api/v2/users')
-      .then((res) => {
-        console.log(res.data)
-        setUser(res.data)
-      })
-      .catch((e) => {
-        console.error(e)
-      });
-  }, [])
+  const [user, setUser] = useState({});
+  const [text, setText] = useAtom(textAtom);
+  const [uppercase] = useAtom(uppercaseAtom);
 
   return (
     <>
-      {user.username} {' '}
-      <Article />
+      <Container maxW="container.xl" p={0}>
+        <Flex h="100vh" px='20px'>
+          <div>
+            <Input
+              type="text"
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Text..."
+              isRequired
+              variant="filled"
+              sx = {{'padding': '8px',}}
+            />
+            {text} <br /> {uppercase}
+          </div>
+        </Flex>
+      </Container>
     </>
-  )
+  );
 }
 
-function Article() {
-  const fetcher = url => axios.get(url).then(res => res.data)
-  const { data } = useSWR('https://random-data-api.com/api/v2/blood_types', fetcher)
-  return <h1>{JSON.stringify(data)}</h1>
-}
+// function Article() {
+//   const fetcher = url => axios.get(url).then(res => res.data)
+//   const { data } = useSWR('https://random-data-api.com/api/v2/blood_types', fetcher)
+//   return <h1>{JSON.stringify(data)}</h1>
+// }

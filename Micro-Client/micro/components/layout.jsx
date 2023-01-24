@@ -1,6 +1,7 @@
 import React from 'react'
 import Head from 'next/head'
 import axios from 'axios'
+import { Box } from '@chakra-ui/react'
 
 const Layout = ({children}) => {
     const fetcher = url => axios.get(url).then(res => res.data)
@@ -12,8 +13,11 @@ const Layout = ({children}) => {
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <link rel="icon" href="/micro-transparent.png" />
         </Head>
-        Layout
-        <div>{children}</div>
+        <Box 
+            w='100%'
+        >
+            {children}
+        </Box>
     </>
     )
 }

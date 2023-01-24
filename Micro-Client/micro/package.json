@@ -13,12 +13,18 @@
     "@emotion/react": "^11.10.5",
     "@emotion/styled": "^11.10.5",
     "@next/font": "13.1.2",
+    "@react-oauth/google": "^0.6.0",
     "axios": "^1.2.2",
     "axios-http": "^0.0.1-security",
+    "formik": "^2.2.9",
     "framer-motion": "^6.5.1",
+    "jotai": "^1.13.1",
     "next": "13.1.2",
     "react": "18.2.0",
     "react-dom": "18.2.0",
+    "react-facebook-login": "^4.1.1",
+    "react-icons": "^4.7.1",
+    "react-microsoft-login": "^1.15.0",
     "swr": "^2.0.0"
   }
 }

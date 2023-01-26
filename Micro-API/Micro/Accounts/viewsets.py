@@ -84,6 +84,7 @@ class FacebookLogin(SocialLoginView):
     adapter_class = FacebookOAuth2Adapter
     
 class GoogleLogin(SocialLoginView):
+    callback_url = 'http://127.0.0.1:5000/callback'
     adapter_class = GoogleOAuth2Adapter
     client_class = OAuth2Client
     

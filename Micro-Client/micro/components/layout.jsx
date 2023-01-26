@@ -1,10 +1,16 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import Head from 'next/head'
 import axios from 'axios'
 import { Box } from '@chakra-ui/react'
 
 const Layout = ({children}) => {
     const fetcher = url => axios.get(url).then(res => res.data)
+    const [domLoaded, setDomLoaded] = useState(false);
+
+    useEffect(() => {
+        setDomLoaded(true);
+    }, []);
+
     return (
     <>
         <Head>
@@ -16,7 +22,7 @@ const Layout = ({children}) => {
         <Box 
             w='100%'
         >
-            {children}
+            {domLoaded && children}
         </Box>
     </>
     )

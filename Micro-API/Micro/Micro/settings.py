@@ -79,6 +79,7 @@ INSTALLED_APPS = [
     "allauth.socialaccount.providers.google",
     "allauth.socialaccount.providers.microsoft",
     "allauth.socialaccount.providers.facebook",
+    "corsheaders",
     # User-defined Apps
     "micro_app",
     "Accounts",
@@ -89,6 +90,7 @@ SITE_ID = 1
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -116,6 +118,18 @@ TEMPLATES = [
             ],
         },
     },
+]
+
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:5065',
+    'http://127.0.0.1:5065',
+    'https://micro.byjishnupsamal.ml',
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost:5065',
+    'http://127.0.0.1:5065',
+    'https://micro.byjishnupsamal.ml',
 ]
 
 WSGI_APPLICATION = "Micro.wsgi.application"

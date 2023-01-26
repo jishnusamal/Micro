@@ -2,13 +2,14 @@ import { useState, useEffect } from "react";
 import { Container, Flex, Input } from "@chakra-ui/react";
 const axios = require("axios").default;
 import useSWR from "swr";
-import { textAtom, uppercaseAtom } from "@/store";
-import { useAtom } from "jotai";
+import { textAtom, uppercaseAtom, JWT_access, JWT_refresh } from "@/store";
+import { useAtom, useAtomValue } from "jotai";
 
 export default function Home() {
-  const [user, setUser] = useState({});
   const [text, setText] = useAtom(textAtom);
   const [uppercase] = useAtom(uppercaseAtom);
+  const access = useAtomValue(JWT_access)
+  const refresh = useAtomValue(JWT_refresh)
 
   return (
     <>
@@ -24,6 +25,9 @@ export default function Home() {
               sx = {{'padding': '8px',}}
             />
             {text} <br /> {uppercase}
+            <br/>
+            {access !== null && access} {' '}
+            {refresh !== null && refresh}
           </div>
         </Flex>
       </Container>

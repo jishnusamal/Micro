@@ -113,7 +113,7 @@ const login = () => {
                 // Google Client
                     <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}>
                         <GoogleLogin
-                            onSuccess={() => responseGoogle}
+                            onSuccess={responseGoogle}
                             onError={failureGoogle}
                             flow='auth-code'
                             cookiePolicy={'single_host_origin'}
@@ -138,7 +138,7 @@ const login = () => {
                         <MicrosoftLogin
                             clientId={process.env.NEXT_PUBLIC_MICROSOFT_CLIENT_ID}
                             width='100%'
-                            authCallback={() => responseMicrosoft}
+                            authCallback={responseMicrosoft}
                         />
                     }
 
@@ -147,7 +147,7 @@ const login = () => {
                         appId={process.env.NEXT_PUBLIC_FACEBOOK_APP_ID}
                         fields="name,email,picture"
                         autoload={false}
-                        callback={() => responseFacebook}
+                        callback={responseFacebook}
                         render={renderProps => (
                             <Box
                                 as='button'

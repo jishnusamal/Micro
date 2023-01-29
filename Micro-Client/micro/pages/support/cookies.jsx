@@ -1,9 +1,10 @@
+import { Heading, List, ListItem } from '@chakra-ui/react'
 import React from 'react'
 
 const Cookies = () => {
     return (
         <>
-            <h1>Cookie Policy for Micro</h1>
+            <Heading>Cookie Policy for Micro</Heading>
 
             <p>This is the Cookie Policy for Micro, accessible from https://micro.byjishnupsamal.ml</p>
 
@@ -20,64 +21,62 @@ const Cookies = () => {
             <p>You can prevent the setting of cookies by adjusting the settings on your browser (see your browser Help for how to do this). Be aware that disabling cookies will affect the functionality of this and many other websites that you visit. Disabling cookies will usually result in also disabling certain functionality and features of the this site. Therefore it is recommended that you do not disable cookies. This Cookies Policy was created with the help of the <a href="https://www.cookiepolicygenerator.com/cookie-policy-generator/">Cookies Policy Generator</a>.</p>
             <p><strong>The Cookies We Set</strong></p>
 
-            <ul>
+            <List>
 
-                <li>
+                <ListItem>
                     <p>Account related cookies</p>
                     <p>If you create an account with us then we will use cookies for the management of the signup process and general administration. These cookies will usually be deleted when you log out however in some cases they may remain afterwards to remember your site preferences when logged out.</p>
-                </li>
+                </ListItem>
 
-                <li>
+                <ListItem>
                     <p>Login related cookies</p>
                     <p>We use cookies when you are logged in so that we can remember this fact. This prevents you from having to log in every single time you visit a new page. These cookies are typically removed or cleared when you log out to ensure that you can only access restricted features and areas when logged in.</p>
-                </li>
+                </ListItem>
 
-                <li>
+                <ListItem>
                     <p>Forms related cookies</p>
                     <p>When you submit data to through a form such as those found on contact pages or comment forms cookies may be set to remember your user details for future correspondence.</p>
-                </li>
+                </ListItem>
 
-                <li>
+                <ListItem>
                     <p>Site preferences cookies</p>
                     <p>In order to provide you with a great experience on this site we provide the functionality to set your preferences for how this site runs when you use it. In order to remember your preferences we need to set cookies so that this information can be called whenever you interact with a page is affected by your preferences.</p>
-                </li>
+                </ListItem>
 
-            </ul>
+            </List>
 
             <p><strong>Third Party Cookies</strong></p>
 
             <p>In some special cases we also use cookies provided by trusted third parties. The following section details which third party cookies you might encounter through this site.</p>
 
-            <ul>
+            <List>
 
-                <li>
+                <ListItem>
                     <p>This site uses Google Analytics which is one of the most widespread and trusted analytics solution on the web for helping us to understand how you use the site and ways that we can improve your experience. These cookies may track things such as how long you spend on the site and the pages that you visit so we can continue to produce engaging content.</p>
                     <p>For more information on Google Analytics cookies, see the official Google Analytics page.</p>
-                </li>
+                </ListItem>
 
 
-                <li>
+                <ListItem>
                     <p>From time to time we test new features and make subtle changes to the way that the site is delivered. When we are still testing new features these cookies may be used to ensure that you receive a consistent experience whilst on the site whilst ensuring we understand which optimisations our users appreciate the most.</p>
-                </li>
+                </ListItem>
 
-                <li>
+                <ListItem>
                     <p>We also use social media buttons and/or plugins on this site that allow you to connect with your social network in various ways. For these to work the following social media sites including; Google, Facebook and Microsoft will set cookies through our site which may be used to enhance your profile on their site or contribute to the data they hold for various purposes outlined in their respective privacy policies.</p>
-                </li>
+                </ListItem>
 
-            </ul>
+            </List>
 
             <p><strong>More Information</strong></p>
 
             <p>Hopefully that has clarified things for you and as was previously mentioned if there is something that you aren't sure whether you need or not it's usually safer to leave cookies enabled in case it does interact with one of the features you use on our site.</p>
 
-            <p>For more general information on cookies, please read <a href="https://www.cookiepolicygenerator.com/sample-cookies-policy/">the Cookies Policy article</a>.</p>
-
             <p>However if you are still looking for more information then you can contact us through one of our preferred contact methods:</p>
 
-            <ul>
-                <li>Email: micro@byjishnupsamal.ml</li>
-                <li>By visiting this link: </li>
-            </ul>
+            <List>
+                <ListItem>Email: micro@byjishnupsamal.ml</ListItem>
+                <ListItem>By visiting this link: </ListItem>
+            </List>
 
         </>
     )

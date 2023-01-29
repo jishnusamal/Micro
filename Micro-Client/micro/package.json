@@ -1,7 +1,10 @@
 {
   "name": "micro",
+  "description": "Endless Possibilities With a Link",
   "version": "0.1.0",
   "private": true,
+  "displayName": "Micro",
+  "author": "Micro <micro@byjishnupsamal.ml>",
   "scripts": {
     "dev": "next dev -p 5065",
     "build": "next build",

@@ -66,6 +66,7 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
+    # "django.contrib.sites",
     "django.contrib.staticfiles",
     # Third Party Packages
     "rest_framework",
@@ -85,7 +86,7 @@ INSTALLED_APPS = [
     "Accounts",
 ]
 
-SITE_ID = 1
+SITE_ID = config('SITE_ID', cast=int)
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -96,7 +97,6 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    # "social_django.middleware.SocialAuthExceptionMiddleware",
 ]
 
 ROOT_URLCONF = "Micro.urls"
@@ -113,8 +113,6 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                # 'social_django.context_processors.backends',
-                # 'social_django.context_processors.login_redirect',
             ],
         },
     },
@@ -184,6 +182,7 @@ EMAIL_USE_SSL = config('EMAIL_USE_SSL', cast=bool)
 
 AUTHENTICATION_BACKENDS = [
     "Accounts.backends.EmailBackend",
+    "allauth.account.auth_backends.AuthenticationBackend",
     "django.contrib.auth.backends.ModelBackend",
     "django.contrib.auth.backends.RemoteUserBackend",
 ]
@@ -197,6 +196,7 @@ SOCIALACCOUNT_PROVIDERS = {
         "INIT_PARAMS": {"cookie": True},
         "FIELDS": [
             "id",
+            "email",
             "first_name",
             "last_name",
             "middle_name",
@@ -208,14 +208,19 @@ SOCIALACCOUNT_PROVIDERS = {
         "EXCHANGE_TOKEN": True,
     },
     "google": {
+        'APP': {
+            'client_id': config('GOOGLE_CLIENT_ID'),
+            'secret': config('GOOGLE_SECRET_KEY'),
+        },
         "SCOPE": [
             "profile",
             "email",
+            "openid",
         ],
         "AUTH_PARAMS": {
-            "access_type": "offline",
+            "access_type": "online",
         },
-        "OAUTH_PKCE_ENABLED": True,
+        # "OAUTH_PKCE_ENABLED": True,
     },
     "microsoft": {},
 }

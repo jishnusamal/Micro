@@ -8,6 +8,7 @@ from allauth.socialaccount.providers.microsoft.views import MicrosoftGraphOAuth2
 from allauth.socialaccount.providers.oauth2.client import OAuth2Client
 from dj_rest_auth.views import PasswordResetView, PasswordResetConfirmView
 from dj_rest_auth.registration.views import SocialLoginView, SocialConnectView
+from dj_rest_auth.registration.serializers import SocialLoginSerializer
 from .serializers import UserSerializer, PasswordChangeSerializer, PasswordResetSerializer
 
 User = get_user_model()
@@ -84,9 +85,15 @@ class FacebookLogin(SocialLoginView):
     adapter_class = FacebookOAuth2Adapter
     
 class GoogleLogin(SocialLoginView):
-    callback_url = 'http://127.0.0.1:5000/callback'
     adapter_class = GoogleOAuth2Adapter
     client_class = OAuth2Client
+    callback_url = 'https://127.0.0.1:5064/'
+    # serializer_class = SocialLoginSerializer
+
+    def get_serializer(self, *args, **kwargs):
+        serializer_class = self.get_serializer_class()
+        kwargs['context'] = self.get_serializer_context()
+        return serializer_class(*args, **kwargs)
     
 class MicrosoftLogin(SocialLoginView):
     adapter_class = MicrosoftGraphOAuth2Adapter
@@ -94,6 +101,8 @@ class MicrosoftLogin(SocialLoginView):
 
 class FacebookConnect(SocialConnectView):
     adapter_class = FacebookOAuth2Adapter
+    client_class = OAuth2Client
+    serializer_class = SocialLoginSerializer
 
 class GoogleConnect(SocialConnectView):
     adapter_class = GoogleOAuth2Adapter

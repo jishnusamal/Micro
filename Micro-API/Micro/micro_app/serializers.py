@@ -3,6 +3,7 @@ from Accounts.serializers import UserSerializer
 from .models import ShortURL
 
 class ShortURLSerializer(serializers.ModelSerializer):
+    alias = serializers.ListField()
     class Meta:
         model = ShortURL
         fields = '__all__'

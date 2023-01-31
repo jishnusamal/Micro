@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from uuid import uuid4
+from .models import User
 
 User = get_user_model()
 
@@ -8,20 +9,16 @@ class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(min_length=8, write_only=True)
     class Meta:
         model = User
-        fields = '__all__'
+        exclude = ['token']
         read_only_fields = ['id']
         
     def create(self, validated_data):
-        user = User(
+        return User.objects.create_user(
+            username=validated_data['username'], 
             email=validated_data['email'],
-            username=validated_data['username'],
-            password=validated_data['password']
+            password=validated_data['password'],
         )
-
-        user.set_password(validated_data['password'])
-        user.is_active=True
-        user.save()
-        return user
+        # return user
     
     def update(self, instance, validated_data):
         instance.username = validated_data['username']

@@ -1,21 +1,16 @@
 from rest_framework.routers import DefaultRouter
 from django.urls import path
 from .viewsets import (
-    FacebookLogin, 
-    GoogleLogin, 
-    MicrosoftLogin,
-    FacebookConnect, 
-    GoogleConnect, 
-    MicrosoftConnect,
+    PasswordChangeAPIView,
+    UserVerificationAPIView,
+    ResendUserVerificationAPIView,
 )
 
 app_name = 'Accounts'
 
 urlpatterns = [
-    path('facebook/', FacebookLogin.as_view(), name='facebook'),
-    path('google/', GoogleLogin.as_view(), name='google'),
-    path('microsoft/', MicrosoftLogin.as_view(), name='microsoft'),
-    path('connect/facebook/', FacebookConnect.as_view(), name='facebook-connect'),
-    path('connect/google/', GoogleConnect.as_view(), name='google-connect'),
-    path('connect/microsoft/', MicrosoftConnect.as_view(), name='microsoft-connect'),
+    # path('verify/<uuid:token>/', UserVerificationView,name='verify'),
+    path('verify/', UserVerificationAPIView.as_view(), name='verify-email'),
+    path('verify/resend/', ResendUserVerificationAPIView.as_view(), name='resend-verify-email'),
+    path('password/change/', PasswordChangeAPIView.as_view(), name='change-password'),
 ]

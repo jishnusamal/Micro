@@ -1,6 +1,8 @@
 from rest_framework import viewsets
 from django.contrib.auth import get_user_model, views
+from django.shortcuts import render, redirect
 from rest_framework import generics, status
+from rest_framework.views import APIView
 from rest_framework.response import Response
 from allauth.socialaccount.providers.facebook.views import FacebookOAuth2Adapter
 from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
@@ -10,6 +12,8 @@ from dj_rest_auth.views import PasswordResetView, PasswordResetConfirmView
 from dj_rest_auth.registration.views import SocialLoginView, SocialConnectView
 from dj_rest_auth.registration.serializers import SocialLoginSerializer
 from .serializers import UserSerializer, PasswordChangeSerializer, PasswordResetSerializer
+from .utils import welcome_email, verify_email
+from uuid import UUID
 
 User = get_user_model()
 
@@ -111,3 +115,35 @@ class GoogleConnect(SocialConnectView):
 class MicrosoftConnect(SocialConnectView):
     adapter_class = MicrosoftGraphOAuth2Adapter
     client_class = OAuth2Client
+
+class UserVerificationAPIView(APIView):
+    """
+    Verify the email of an user
+    """
+    def post(self, request):
+        token = UUID(request.data['token'])
+        user = User.objects.get(token=token)
+        if user is not None:
+            user.is_verified = True
+            user.token = None
+            welcome_email(user.email)
+            user.save()
+            return Response(data={"email": user.email, "is_verified": user.is_verified}, status=200)
+        else:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+
+class ResendUserVerificationAPIView(APIView):
+    def post(self, request):
+        user = self.request.user
+        if not user.is_verified:
+            mail = verify_email(to=user.email, user=user)
+            return Response(data={
+                "email": user.email,
+                "is_verified": user.is_verified,
+                "mail_sent": mail,
+            })
+        else:
+            return Response(data={
+                "message": "User is already verified."
+            })
+        

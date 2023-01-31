@@ -1,11 +1,12 @@
 from django.contrib.auth.models import AbstractUser, BaseUserManager
+from django.dispatch import receiver
 from django.db import models
-from django.core.mail import send_mail
-from django.template.loader import render_to_string
-from django.utils.html import strip_tags
+from uuid import uuid4
+from allauth.account.signals import user_signed_up
+from .utils import verify_email, welcome_email
 
-class UserManager(BaseUserManager):
-    def create_user(self, email, username, password):
+class CustomUserManager(BaseUserManager):
+    def create_user(self, email, username, password, **extra_fields):
         """
         Creates and saves a User with the given email and password.
         """
@@ -17,26 +18,17 @@ class UserManager(BaseUserManager):
             username=username,
             password=password
         )
-
         user.set_password(password)
-        user.is_active=True
-        # send_mail(
-        #     'Hi', 
-        #     strip_tags('mail/signup.html'),
-        #     'micro@byjishnupsamal.ml', 
-        #     [user.email],
-        #     html_message=render_to_string(
-        #         'mail/signup.html', 
-        #         context={
-        #             'fname': user.username,
-        #         }))
+        extra_fields.setdefault('is_active', True)
+        user.save(using=self._db)
+        user.is_active = True
+        verify_email(to=user.email, user=user)
         user.save(using=self._db)
         return user
 
     def create_superuser(self, email, username, password=None):
         """
-        Creates and saves a superuser with the given email, date of
-        birth and password.
+        Creates and saves a superuser with the given email, username and password.
         """
         user = self.create_user(
             email,
@@ -50,11 +42,24 @@ class UserManager(BaseUserManager):
         return user
 
 class User(AbstractUser):
-    objects = UserManager()
+    objects = CustomUserManager()
     email = models.EmailField(unique=True, blank=False)
-    active = models.BooleanField(default=True)
-    verified = models.BooleanField(default=False)
+    # is_active = models.BooleanField("Active", default=True, help_text='Designates whether this user is active or not. Unselect this to prevent user from logging in.')
+    is_verified = models.BooleanField("Verified", default=False, help_text='Designates whether this user has a verified email address or not.')
+    token = models.UUIDField('Token', unique=True, null=True, blank=True)
     
+    # @property
+    def set_token(self):
+        self.token = uuid4()
+        return self.token
+
+    @receiver(user_signed_up, dispatch_uid=str(uuid4()))
+    def user_signed_up_(request,user,**kwargs):
+        user.is_verified = True
+        user.token = None
+        welcome_email(user.email)
+        user.save()
+        
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['username']
 

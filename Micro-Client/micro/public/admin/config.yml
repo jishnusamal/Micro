@@ -1,0 +1,43 @@
+backend:
+  name: gitlab
+  repo: microbyjps/micro
+  auth_type: pkce
+  app_id: bbb83afb50b893e25a2661bd221f06243b7474a19bd8138a77427a5e1972fbe2
+media_folder: public/img
+public_folder: img
+long_url: '../micro-transparent.png'
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+    - label: "Home"
+      name: "home"
+      file: "content/home.md"
+      create: true
+      fields:
+        - { label: "Title", name: "title", widget: "string"}
+        - { label: "Publish Date", name: "date", widget: "datetime" }
+        - { label: "Body", name: "body", widget: "markdown"}
+        - label: 'Cats'
+          name: "cats"
+          widget: list
+          fields:
+            - { label: "Name", name: "name", widget: "string"}
+            - { label: "Description", name: "description", widget: "text"}
+    - label: "FAQs"
+      name: "FAQs"
+      file: 'content/faq.md'
+      fields:
+        - label: "FAQ"
+          name: "faq"
+          widget: "list"
+          add_to_top: true
+          fields:
+            - { label: "Question", name: "question", widget: "text"}
+            - { label: "Answer", name: "answer", widget: "markdown"}
+
+        # - name: "Blogs"
+        #   label: "blogs"
+        #   files:
+        
+        

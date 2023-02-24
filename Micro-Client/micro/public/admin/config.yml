@@ -9,6 +9,8 @@ media_folder: public/img
 public_folder: img
 logo_url: https://res.cloudinary.com/micro-images/image/upload/v1677215056/app/micro-transparent_uivuwa.png
 squash_merges: true
+publish_mode: editorial_workflow
+display_url: https://micro.byjishnupsamal.ml
 media_library:
   name: cloudinary
   config:

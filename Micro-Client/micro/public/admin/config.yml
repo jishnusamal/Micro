@@ -18,7 +18,7 @@ collections:
     files:
     - label: "Home"
       name: "home"
-      file: "content/Home.md"
+      file: "Micro-Client/Micro/content/Home.md"
       create: true
       fields:
         - { label: "Title", name: "title", widget: "string"}

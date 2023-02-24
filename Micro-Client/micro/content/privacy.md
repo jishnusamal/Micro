@@ -218,13 +218,7 @@ updated: 2023-02-24T08:34:49.886Z
         Cookies can be &quot;Persistent&quot; or &quot;Session&quot; Cookies.
         Persistent Cookies remain on Your personal computer or mobile device
         when You go offline, while Session Cookies are deleted as soon as You
-        close Your web browser. Learn more about cookies on the{" "}
-        <a
-          href="https://www.privacypolicies.com/blog/privacy-policy-template/#Use_Of_Cookies_Log_Files_And_Tracking"
-          target="_blank"
-        >
-          Privacy Policies website
-        </a>{" "}
+        close Your web browser.
         article.
       </p>
       <p>

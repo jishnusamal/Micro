@@ -7,9 +7,8 @@ import { GoogleOAuthProvider, GoogleLogin } from '@react-oauth/google'
 import MicrosoftLogin from "react-microsoft-login"
 import FacebookLogin from 'react-facebook-login/dist/facebook-login-render-props'
 import { FaFacebookF, FaGoogle } from 'react-icons/fa'
-
 import { useAtom, useSetAtom } from 'jotai';
-import { JWT_access, JWT_refresh } from '@/store';
+import { JWT_access, JWT_refresh, LoggedIn } from '@/store';
 
 const login = () => {
     const [domLoaded, setDomLoaded] = useState(false);
@@ -18,6 +17,7 @@ const login = () => {
     const apiPort = process.env.NEXT_PUBLIC_API_PORT
     const setAccess = useSetAtom(JWT_access)
     const setRefresh = useSetAtom(JWT_refresh)
+    const [isLoggedIn, setIsLoggedIn] = useAtom(LoggedIn)
 
     useEffect(() => {
         setDomLoaded(true);
@@ -28,6 +28,7 @@ const login = () => {
         //     access_token: response.credential,
         // }).then((res) => {
         //     console.log(res.data)
+        //     setIsLoggedIn(true)
         // })
         console.log(response.credential);
     }
@@ -41,6 +42,7 @@ const login = () => {
         //     access_token: response.accessToken,
         // }).then((res) => {
         //     console.log(res.data)
+        //     setIsLoggedIn(true)
         // })
         console.log(response);
     }
@@ -50,6 +52,7 @@ const login = () => {
         //     access_token: data.accessToken,
         // }).then((res) => {
         //     console.log(res.data)
+        //     setIsLoggedIn(true)
         // })
         console.log(err, data);
     };
@@ -62,6 +65,7 @@ const login = () => {
             console.log(res.data)
             setRefresh(res.data.refresh)
             setAccess(res.data.access)
+            setIsLoggedIn(true)
         }).catch(err => {
             console.log(err.data)
         });

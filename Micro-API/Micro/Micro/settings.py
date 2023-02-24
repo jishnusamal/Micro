@@ -79,6 +79,8 @@ INSTALLED_APPS = [
     "allauth.socialaccount.providers.google",
     "allauth.socialaccount.providers.microsoft",
     "allauth.socialaccount.providers.facebook",
+    "allauth.socialaccount.providers.twitter",
+    "allauth.socialaccount.providers.discord",
     "corsheaders",
     # User-defined Apps
     "micro_app",
@@ -223,6 +225,13 @@ SOCIALACCOUNT_PROVIDERS = {
         # "OAUTH_PKCE_ENABLED": True,
     },
     "microsoft": {},
+    "twitter": {
+        "SCOPE": [
+            "profile",
+            "email",
+            "openid",
+        ],
+    }
 }
 
 ACCOUNT_EMAIL_REQUIRED = True

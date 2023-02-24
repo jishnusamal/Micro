@@ -7,7 +7,11 @@ from rest_framework.response import Response
 from allauth.socialaccount.providers.facebook.views import FacebookOAuth2Adapter
 from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
 from allauth.socialaccount.providers.microsoft.views import MicrosoftGraphOAuth2Adapter
+from allauth.socialaccount.providers.twitter.views import TwitterOAuthAdapter
+from allauth.socialaccount.providers.discord.views import DiscordOAuth2Adapter
 from allauth.socialaccount.providers.oauth2.client import OAuth2Client
+from dj_rest_auth.social_serializers import TwitterLoginSerializer, TwitterConnectSerializer
+# from dj_rest_auth.social_serializers import 
 from dj_rest_auth.views import PasswordResetView, PasswordResetConfirmView
 from dj_rest_auth.registration.views import SocialLoginView, SocialConnectView
 from dj_rest_auth.registration.serializers import SocialLoginSerializer
@@ -102,6 +106,11 @@ class GoogleLogin(SocialLoginView):
 class MicrosoftLogin(SocialLoginView):
     adapter_class = MicrosoftGraphOAuth2Adapter
     client_class = OAuth2Client
+    
+class TwitterLogin(SocialLoginView):
+    adapter_class = TwitterOAuthAdapter
+    serializer_class = TwitterLoginSerializer
+    client_class = OAuth2Client
 
 class FacebookConnect(SocialConnectView):
     adapter_class = FacebookOAuth2Adapter
@@ -116,6 +125,16 @@ class MicrosoftConnect(SocialConnectView):
     adapter_class = MicrosoftGraphOAuth2Adapter
     client_class = OAuth2Client
 
+class TwitterConnect(SocialConnectView):
+    adapter_class = TwitterOAuthAdapter
+    serializer_class = TwitterConnectSerializer
+    client_class = OAuth2Client
+    
+class DiscordConnect(SocialConnectView):
+    adapter_class = DiscordOAuth2Adapter
+    client_class = OAuth2Client
+    callback_url = 'https://127.0.0.1:5064/'
+    
 class UserVerificationAPIView(APIView):
     """
     Verify the email of an user

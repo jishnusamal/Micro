@@ -1,7 +1,7 @@
 ---
 updated: 2023-02-24T08:34:49.886Z
 ---
-<!--StartFragment-->
+
 <p>
         This Privacy Policy describes Our policies and procedures on the
         collection, use and disclosure of Your information when You use the
@@ -542,5 +542,3 @@ updated: 2023-02-24T08:34:49.886Z
           </p>
         </li>
       </ul>
-
-<!--EndFragment-->

@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  
+
+
+
+
 
   // Netlify CMS
   webpack: (cfg) => {

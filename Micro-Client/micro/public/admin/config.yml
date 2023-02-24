@@ -1,11 +1,13 @@
 backend:
+  # name: test-repo
   name: gitlab
   repo: microbyjps/micro
   auth_type: pkce
   app_id: bbb83afb50b893e25a2661bd221f06243b7474a19bd8138a77427a5e1972fbe2
+  branch: main
 media_folder: public/img
 public_folder: img
-logo_url: 'https://res.cloudinary.com/micro-images/image/upload/v1677215056/app/micro-transparent_uivuwa.png'
+logo_url: https://res.cloudinary.com/micro-images/image/upload/v1677215056/app/micro-transparent_uivuwa.png
 squash_merges: true
 media_library:
   name: cloudinary
@@ -16,31 +18,87 @@ collections:
   - name: "pages"
     label: "Pages"
     files:
-    - label: "Home"
-      name: "home"
-      file: "Micro-Client/Micro/content/Home.md"
-      create: true
-      fields:
-        - { label: "Title", name: "title", widget: "string"}
-        - { label: "Publish Date", name: "date", widget: "datetime" }
-        - { label: "Body", name: "body", widget: "markdown"}
-        - label: 'Cats'
-          name: "cats"
-          widget: list
-          fields:
-            - { label: "Name", name: "name", widget: "string"}
-            - { label: "Description", name: "description", widget: "text"}
-    # - label: "FAQs"
-    #   name: "FAQs"
-    #   file: 'content/faq.md'
+    # - label: "Home"
+    #   name: "home"
+    #   file: Micro-Client/micro/content/home.md
+    #   create: true
     #   fields:
-    #     - label: "FAQ"
-    #       name: "faq"
-    #       widget: "list"
-    #       add_to_top: true
+    #     - { label: "Title", name: "title", widget: "string"}
+    #     - { label: "Publish Date", name: "date", widget: "datetime" }
+    #     - { label: "Body", name: "body", widget: "markdown"}
+    #     - label: 'Cats'
+    #       name: "cats"
+    #       widget: list
     #       fields:
-    #         - { label: "Question", name: "question", widget: "text"}
-    #         - { label: "Answer", name: "answer", widget: "markdown"}
+    #         - { label: "Name", name: "name", widget: "string"}
+    #         - { label: "Description", name: "description", widget: "text"}
+    - label: "FAQs"
+      name: "FAQs"
+      file: Micro-Client/micro/content/faq.md
+      fields:
+        - label: "FAQ"
+          name: "faq"
+          widget: "list"
+          add_to_top: true
+          fields:
+            - { label: "Question", name: "question", widget: "text"}
+            - { label: "Answer", name: "answer", widget: "markdown"}
+    - label: "Features"
+      name: "features"
+      file: Micro-Client/micro/content/features.md
+      fields:
+        - label: "Feature"
+          name: "feature"
+          widget: "list"
+          add_to_top: true
+          fields:
+            - { label: "Title", name: "title", widget: "string"}
+            - { label: "Description", name: "description", widget: "text"}
+            - { label: "Thumbnail", name: "thumbnail", widget: "image"}
+
+    - label: "About"
+      name: "about"
+      file: Micro-Client/micro/content/about.md
+      fields:
+        - label: "About"
+          name: "about"
+          widget: "list"
+          add_to_top: true
+          fields:
+            - { label: "Description", name: "description", widget: "markdown"}
+
+    - label: "Privacy Policy"
+      name: "privacy"
+      file: Micro-Client/micro/content/privacy.md
+      fields:
+        - label: "Last Updated"
+          name: "updated"
+          widget: "datetime"
+        - label: "privacy"
+          name: "body"
+          widget: "markdown"
+
+    - label: "Cookie Policy"
+      name: "cookies"
+      file: Micro-Client/micro/content/cookies.md
+      fields:
+        - label: "Last Updated"
+          name: "updated"
+          widget: "datetime"
+        - label: "Cookie Policy"
+          name: "body"
+          widget: "markdown"
+
+    - label: "Terms of Service"
+      name: "terms"
+      file: Micro-Client/micro/content/terms.md
+      fields:
+        - label: "Last Updated"
+          name: "updated"
+          widget: "datetime"
+        - label: "privacy"
+          name: "body"
+          widget: "markdown"
 
         # - name: "Blogs"
         #   label: "blogs"

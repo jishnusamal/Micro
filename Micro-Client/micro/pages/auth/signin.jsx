@@ -72,7 +72,7 @@ const login = () => {
     }
 
     return (
-        <Layout>
+        <>
             <Head>
                 <title>Login - Micro</title>
             </Head>
@@ -180,7 +180,7 @@ const login = () => {
                     />
                 </VStack>
             </Box>
-        </Layout>
+        </>
     )
 }
 

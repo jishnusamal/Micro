@@ -1,0 +1,10 @@
+.vscode
+Include
+Lib
+__pycache__
+Scripts
+.env
+data.json
+doppler.yaml
+pyvenv.cfg
+discord.log

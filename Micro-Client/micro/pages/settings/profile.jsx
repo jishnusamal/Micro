@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react'
-import Layout from '@/components/layout'
+import React, { useState, useEffect, cache } from 'react'
 import axios from 'axios'
 import { GoVerified, GoUnverified } from 'react-icons/go'
 import { useAtom, useAtomValue } from 'jotai';
@@ -9,6 +8,7 @@ import {
   EditableInput,
   EditableTextarea,
   EditablePreview,
+  SkeletonText 
 } from '@chakra-ui/react';
 
 const Profile = ({ data, id }) => {
@@ -22,21 +22,24 @@ const Profile = ({ data, id }) => {
       'headers': {
         'Authorization': `JWT ${access}`,
       },
-    }).then(res => {
-      // console.log(res.data[0])
-      setUser(res.data[0])
+    })
+    .then((res)=> {
+      console.log(res.data[0])
+      setUser({})
     }).catch((err) => {
       console.error(err.data)
     })
-  }, [])
+  }, [access])
 
   return (
-    <Layout>
+    <>
       Profile
       <br />
-      {JSON.stringify(user, null, 4)}
+      {console.log(user)}
+      {user !== {} ? 'Loading...' : (
       <ProfileBlock user={user} />
-    </Layout>
+      )}
+    </>
   )
 }
 
@@ -48,8 +51,8 @@ const ProfileBlock = ({ user }) => {
         <li>
           Email: {' '}
           <Link href={`mailto:${user.email}`} color='blue.500' isExternal>
-            {user.email}
-          </Link> {' '} {user.verified ? (<Icon as={GoVerified} color='green.400' />) : (<Icon as={GoUnverified} color='red.400' />)}
+            {user.email} {user.verified ? (<Icon as={GoVerified} color='green.400' />) : (<Icon as={GoUnverified} color='red.400' />)}
+          </Link>
         </li>
         <li>First Name: {user.first_name == '' ? 'N/A' : user.first_name}</li>
         <li>Last Name: {user.last_name == '' ? 'N/A' : user.last_name}</li>

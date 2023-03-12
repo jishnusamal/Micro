@@ -243,7 +243,7 @@ ACCOUNT_EMAIL_VERIFICATION = 'none'
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(days=7),
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=30),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=14),
     "UPDATE_LAST_LOGIN": True,
     "AUTH_HEADER_TYPES": ("JWT",),
 }

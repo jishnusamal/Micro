@@ -22,7 +22,7 @@ from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
 )
-
+from .views import logout, logout_all
 # from allauth.socialaccount.providers import microsoft
 
 urlpatterns = [
@@ -34,6 +34,8 @@ urlpatterns = [
     # path('allauth/', include('allauth.urls')),
     path('auth/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('auth/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('auth/logout/', logout.as_view(), name='logout'),
+    path('auth/logout_all/', logout_all.as_view(), name='logout_all'),
     path('<slug:slug>/', redir, name='redirect'),
     # path('mail/signup/', signup, name='signup'),
 ]

@@ -16,7 +16,6 @@ const DashBoard = () => {
             },
         })
         .then((res) => {
-            console.log(res.data)
             setLinks(res.data.reverse())
         })
         .catch(err => {

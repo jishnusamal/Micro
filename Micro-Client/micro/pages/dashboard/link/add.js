@@ -64,7 +64,7 @@ const add = () => {
     }
 
     const validateBackHalf = (value) => {
-        const restricted = ['account', 'oauth', 'auth', 'api']
+        const restricted = ['account', 'oauth', 'auth', 'api', 'add',]
         const restrictedContents = ['/', '@', '`', '~', '-', '_', `'`, '"', ',', '.', ':', ';',
             '#', '$', '%', '^', '{', '}', '(', ')']
         // const punctuations = new RegExp('/\W+/')
@@ -134,7 +134,7 @@ const add = () => {
                             </Field>
                             <Button
                                 mt={4}
-                                colorScheme='brand.primary'
+                                color='brand.primary'
                                 isLoading={props.isSubmitting}
                                 variant='solid'
                                 type='submit'

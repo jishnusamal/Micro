@@ -68,18 +68,15 @@ const login = () => {
     };
 
     const UserLogin = (value) => {
-        console.log(value);
         axios.post(`${apiPort}auth/token/`, {
             ...value
         }).then(res => {
-            // console.log(res.data)
             setRefresh(res.data.refresh)
             setAccess(res.data.access)
             setIsLoggedIn(true)
             router.push('/dashboard')
-            // redirect('/dashboard') // Not Working
         }).catch(err => {
-            console.log(err.data)
+            console.error(err.data)
         });
     }
 

@@ -1,27 +1,33 @@
-import React from 'react'
-import { JWT_access, JWT_refresh } from '@/store';
-import { useAtomValue, useSetAtom } from 'jotai';
+import React, { useEffect } from 'react'
+import { AccessTokenValid, JWT_access, JWT_refresh } from '@/store';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import axios from 'axios';
-import { useRouter } from 'next/router';
 
 const RefreshToken = () => {
-    const router = useRouter()
     const refresh = useAtomValue(JWT_refresh)
     const setAccess = useSetAtom(JWT_access)
+    const [isTokenValid, setTokenValid] = useAtom(AccessTokenValid)
     const apiPort = process.env.NEXT_PUBLIC_API_PORT
-
-    setInterval(() => {
+    const FetchRefreshToken = () => {
         axios.post(`${apiPort}auth/token/refresh/`, {
             'refresh': refresh,
-        }).then(res => {
+        })
+        .then(res => {
             setAccess(res.data.access)
-            if (res.status == 401) {
-                router.push('/auth/signin')
-            }
+            // setTokenValid(true)
         }).catch(err => {
-            console.error(err.data)
+            console.log(err)
+            
         });
-    }, 9*60*1000);
+    }
+
+    // useEffect(() => console.log('First Render', []))
+
+    useEffect(() => {
+        setInterval(() => {
+            FetchRefreshToken()
+        }, 8*60*1000);
+    }, [refresh, isTokenValid])
 }
 
 export default RefreshToken

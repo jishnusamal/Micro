@@ -7,7 +7,9 @@ export const uppercaseAtom = atom(
   (set) => get(textAtom),
 )
 
-
+export const AccessTokenValid = atomWithStorage('AccessTokenValid', false)
 export const LoggedIn = atomWithStorage('LoggedIn', false)
 export const JWT_access = atomWithStorage('JWT_access', null)
 export const JWT_refresh = atomWithStorage('JWT_refresh', null)
+export const UserData = atomWithStorage('UserData', {})
+export const UserUrls = atom('Hi')

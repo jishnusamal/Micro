@@ -4,10 +4,14 @@ import axios from 'axios'
 import { Box } from '@chakra-ui/react'
 import NavBar from './NavBar'
 import RefreshToken from '@/modules/refreshToken';
+import { useAtomValue } from 'jotai'
+import { LoggedIn } from '@/store'
+import SideBar from './SideBar'
 
 const Layout = ({ children }) => {
-    const fetcher = url => axios.get(url).then(res => res.data)
+    // const fetcher = url => axios.get(url).then(res => res.data)
     const [domLoaded, setDomLoaded] = useState(false);
+    const IsLoggedIn = useAtomValue(LoggedIn)
 
     useEffect(() => {
         setDomLoaded(true);
@@ -21,17 +25,18 @@ const Layout = ({ children }) => {
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <link rel="icon" href="/micro-transparent.png" />
             </Head>
-            <Box
-                w='100%'
-            >
-                {domLoaded && (
+
+            {domLoaded && (
+                <Box
+                    w='100%'
+                >
                     <div>
                         <NavBar pb='2rem' />
-                        <RefreshToken />
                         {children}
                     </div>
-                )}
-            </Box>
+
+                </Box>
+            )}
         </>
     )
 }

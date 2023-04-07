@@ -2,14 +2,16 @@ import React from 'react'
 import { Formik, Form, Field } from 'formik';
 import { Input, Button, FormControl, FormLabel, FormErrorMessage, InputLeftAddon, InputGroup, useToast } from '@chakra-ui/react'
 import axios from 'axios'
-import { JWT_access } from '@/store';
-import { useAtomValue } from 'jotai';
+import { JWT_access, JWT_refresh } from '@/store';
+import { useAtomValue, useAtom } from 'jotai';
 import { useRouter } from 'next/router';
 
 const add = () => {
-    const access = useAtomValue(JWT_access)
+    // const access = useAtomValue(JWT_access)
     const toast = useToast()
     const router = useRouter()
+    const [access, setAccess] = useAtom(JWT_access)
+    const refresh = useAtomValue(JWT_refresh)
 
     const submitForm = (values, actions) => {
         axios.post(`${process.env.NEXT_PUBLIC_API_PORT}api/urls`, {
@@ -32,6 +34,9 @@ const add = () => {
                     duration: 5000,
                     isClosable: true,
                 })
+                setTimeout(() => {
+                    router.push(`/dashboard/link/${res.data.id}`)
+                }, 1000);
             } else {
                 toast({
                     title: 'Failed',
@@ -44,6 +49,20 @@ const add = () => {
         })
         .catch((err) => {
             console.error(err)
+
+            if (err.response.status == 401) {
+                // setTokenValid(false)
+                axios.post(`${process.env.NEXT_PUBLIC_API_PORT}auth/token/refresh/`, {
+                  'refresh': refresh,
+                })
+                  .then(res => {
+                    setAccess(res.data.access)
+                    // setTokenValid(true)
+                  }).catch(err => {
+                    console.log(err)
+    
+                  });
+            }
         })
     }
 
@@ -93,9 +112,9 @@ const add = () => {
                             submitForm(values, actions)
                             actions.setSubmitting(false)
                             // actions.resetForm()
-                            setTimeout(() => {
-                                router.push(`/dashboard/link/${values.backhalf}`)
-                            }, 3000);
+                            // setTimeout(() => {
+                            //     router.push(`/dashboard/link/${values.backhalf}`)
+                            // }, 3000);
                         }, 1000)
                         
                     }}

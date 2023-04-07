@@ -23,9 +23,14 @@ import {
 } from '@chakra-ui/icons';
 import Image from 'next/image';
 import MicroBanner from '../public/micro-banner.png'
+import { useRouter } from 'next/router'
+import { useAtomValue } from 'jotai'
+import { LoggedIn } from '@/store'
 
 export default function NavBar(props) {
     const { isOpen, onToggle } = useDisclosure();
+    const IsLoggedIn = useAtomValue(LoggedIn)
+    const router = useRouter()
 
     return (
         <Box {...props}>
@@ -258,7 +263,7 @@ const MobileNavItem = ({ label, children, href }) => {
 const NAV_ITEMS = [
     {
         label: 'Pricing',
-        href: 'pricing'
+        href: '/pricing'
     },
     // {
     //     label: 'Find Work',
@@ -285,6 +290,6 @@ const NAV_ITEMS = [
     // },
     {
         label: 'Sign In',
-        href: 'auth/signin'
+        href: '/auth/signin'
     }
 ];

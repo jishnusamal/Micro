@@ -9,7 +9,7 @@ import MicrosoftLogin from "react-microsoft-login"
 import FacebookLogin from 'react-facebook-login/dist/facebook-login-render-props'
 import { FaFacebookF, FaGoogle } from 'react-icons/fa'
 import { useAtom, useSetAtom } from 'jotai';
-import { JWT_access, JWT_refresh, LoggedIn } from '@/store';
+import { JWT_access, JWT_refresh, LoggedIn, UserData } from '@/store';
 
 const login = () => {
     const router = useRouter()
@@ -20,6 +20,7 @@ const login = () => {
     const setAccess = useSetAtom(JWT_access)
     const setRefresh = useSetAtom(JWT_refresh)
     const [isLoggedIn, setIsLoggedIn] = useAtom(LoggedIn)
+    const [userData, setUserData] = useAtom(UserData)
 
     useEffect(() => {
         setDomLoaded(true);
@@ -75,6 +76,17 @@ const login = () => {
             setAccess(res.data.access)
             setIsLoggedIn(true)
             router.push('/dashboard')
+            axios.get(`${apiPort}api/users`, {
+                headers: {
+                    Authorization: `JWT ${res.data.access}`,
+                }
+            })
+            .then(response => {
+                setUserData(response.data[0])
+            })
+            .catch(e => {
+                console.error(e)
+            })
         }).catch(err => {
             console.error(err.data)
         });

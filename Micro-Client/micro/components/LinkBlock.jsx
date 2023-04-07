@@ -13,7 +13,7 @@ const LinkBlock = ({ data }) => {
                     <CardHeader>
                         <HStack>
                             <Heading size='sm'>{data.nickname}</Heading>
-                            <Link href={`/dashboard/link/${data.id}`}>
+                            <Link href={`/dashboard/link/${data.id.toString()}`}>
                                 <Icon size='sm' color='gray.600' _hover={{color: 'black'}} boxSize='1rem' focusable={true} as={FaEdit} />
                             </Link>
                         </HStack>

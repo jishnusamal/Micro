@@ -21,6 +21,7 @@ from decouple import config
 import dj_database_url
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
+from corsheaders.defaults import default_headers
 
 django.utils.http.urlquote = quote
 django.utils.encoding.force_text = force_str
@@ -129,6 +130,10 @@ CSRF_TRUSTED_ORIGINS = [
     'http://localhost:5065',
     'http://127.0.0.1:5065',
     'https://micro.byjishnupsamal.ml',
+]
+
+CORS_ALLOW_HEADERS = list(default_headers) + [
+    "cache-control",
 ]
 
 WSGI_APPLICATION = "Micro.wsgi.application"

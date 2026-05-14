@@ -28,7 +28,7 @@
     "jotai-cache": "^0.3.0",
     "markdown-it": "^13.0.1",
     "markdown-it-emoji": "^2.0.2",
-    "next": "13.1.2",
+    "next": "16.2.6",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-facebook-login": "^4.1.1",
